@@ -43,12 +43,15 @@ const today = new Date();
 	.footer-links a:hover {
 		color: #ffffff;
 	}
+	/* 면책·저작권 문구 글자색 대비 보강: 어두운 배경(#0f172a) 위 #64748b는 대비가 약 3.7:1로
+	   작은 글씨(약 15.6px) 기준 WCAG AA 4.5:1에 못 미쳐, 햇빛 아래 모바일 화면 등에서 읽기 어려웠다.
+	   #94a3b8(약 6.9:1)로 올리되 링크(#cbd5e1)·사이트명(#f1f5f9)보다는 흐리게 두어 위계는 유지. */
 	.disclaimer {
 		max-width: 620px;
 		margin: 1em auto 0.8em;
-		color: #64748b;
+		color: #94a3b8;
 	}
 	.copyright {
-		color: #64748b;
+		color: #94a3b8;
 	}
 </style>
