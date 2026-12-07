@@ -206,7 +206,11 @@ const related = postId
 				margin: 0;
 				padding: 0;
 				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+				/* min(230px, 100%): 칸 최소폭 230px이 상자 안쪽 폭보다 크면 카드가 상자 밖으로 삐져나왔다.
+				   모바일(본문 17px)에서 상자 안쪽 폭 ≈ 화면폭 − 146px이라 360px 화면은 딱 230px,
+				   그보다 좁은 갤럭시 폴드 커버 화면(약 344px → 198px)·320px 폰에선 카드가 30px 이상 넘쳤다.
+				   좁을 땐 상자 폭에 맞춘 1열, 넓을 땐 기존과 같은 다열 배치. */
+				grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
 				gap: 0.7em;
 			}
 			.site-links li {

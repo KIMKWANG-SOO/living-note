@@ -2,6 +2,7 @@
 
 import { readFileSync } from 'node:fs';
 
+import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
@@ -29,7 +30,8 @@ export default defineConfig({
 	site: 'https://living-note.kr',
 	markdown: {
 		// 한국어 본문의 자동링크 괄호 깨짐과 "**…)**조사" 굵게 깨짐을 바로잡는다.
-		remarkPlugins: [remarkKoreanFixes],
+		// Astro 7부터 markdown.remarkPlugins는 deprecated — unified 프로세서에 직접 넘긴다.
+		processor: unified({ remarkPlugins: [remarkKoreanFixes] }),
 	},
 	integrations: [
 		mdx(),
