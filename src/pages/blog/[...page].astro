@@ -62,10 +62,14 @@ const pageDescription =
 				border: 1px solid rgb(var(--gray-light));
 				border-radius: var(--radius);
 			}
+			/* 검색창 포커스 표시 보강: 바깥 링이 회색 12%(흰 배경 대비 약 1.1:1)라 사실상 보이지 않아
+			   포커스 표시가 1px 테두리 색 변화뿐이었고, `outline: none` 때문에 윈도우 고대비 모드
+			   (forced-colors: 테두리색·box-shadow를 시스템이 덮어씀)에서는 포커스 표시가 아예 사라졌다.
+			   링을 강조색 25%로 올리고, outline은 투명으로 남겨 고대비 모드에서만 윤곽선이 보이게 한다. */
 			.search-box input:focus {
-				outline: none;
+				outline: 2px solid transparent;
 				border-color: var(--accent);
-				box-shadow: 0 0 0 3px rgba(var(--gray), 0.12);
+				box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
 			}
 			.search-box button {
 				padding: 0.75em 1em;
