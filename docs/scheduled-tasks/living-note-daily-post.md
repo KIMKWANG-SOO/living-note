@@ -5,11 +5,11 @@
 
 ## 지시문
 
-생활정보노트 블로그(E:\living-note)의 오늘 글 1편을 작성·검수·발행하고 카드뉴스 파일을 만든다. SNS에는 게시하지 않는다. 쓰레드는 2026-11-25, 인스타그램은 2026-12-23 사장 결정으로 게시를 중단했다(threads.txt를 만들지 않고 post-threads.mjs와 post-instagram.mjs도 실행하지 않는다). 이 세션은 이전 대화를 모르므로 아래 파일을 먼저 읽고 그대로 따른다.
+생활정보노트 블로그(E:\living-note)의 오늘 글 1편을 작성·검수·발행한다. 카드뉴스는 2026-12-23부터 만들지 않고 글 대표 이미지 1장만 만든다. SNS에는 게시하지 않는다. 쓰레드는 2026-11-25, 인스타그램은 2026-12-23 사장 결정으로 게시를 중단했다(threads.txt를 만들지 않고 post-threads.mjs와 post-instagram.mjs도 실행하지 않는다). 이 세션은 이전 대화를 모르므로 아래 파일을 먼저 읽고 그대로 따른다.
 
 - `E:\living-note\CLAUDE.md` (운영 원칙의 정본. 이 지시문과 어긋나면 CLAUDE.md를 따른다)
 - `E:\living-note\.claude\agents\blog-writer.md` (글 작성 기준)
-- `E:\living-note\.claude\agents\marketing.md` (카드뉴스 제작 절차)
+- `E:\living-note\.claude\agents\marketing.md` (대표 이미지 제작 절차)
 
 ### 1. 사전 확인 — 하나라도 실패하면 글을 쓰지 말고 중단한 뒤 이유를 보고한다
 
@@ -33,12 +33,12 @@ CLAUDE.md의 "매일 발행 루틴"대로 한다. 특히 지킨다.
 - 제휴 박스는 `marketing/coupang-links.md`의 링크만, CLAUDE.md 기준을 모두 통과할 때만 넣는다. 금지 범주(사기·의료·사망·상속·체납·압류)에는 넣지 않는다.
 - 초안을 비판적 제3자 관점으로 다시 읽어 검수한다. 가능하면 cs 에이전트를 호출한다. 사실관계, FAQ와 본문의 일치(frontmatter `faq`와 본문 FAQ 문구 포함), 품질 기준을 확인하고, 확신 있는 오류는 고치고 불확실한 것은 "공식 사이트에서 확인"으로 헤지한다.
 
-### 3. 카드뉴스와 배포 (배포는 세션당 1회)
+### 3. 대표 이미지와 배포 (배포는 세션당 1회)
 
-1. `marketing.md` 절차대로 `marketing/output/<날짜>-<슬러그>/`에 cards.json, 카드 PNG, caption.txt를 만든다. PNG를 직접 열어 글자 잘림·오타를 확인한다.
-2. 카드를 `public/cards/<날짜>-<슬러그>/`로 복사한다.
+1. `marketing.md` 절차대로 표지 1장(`card-01.png`)만 만들고, PNG를 직접 열어 글자 잘림·오타를 확인한다. 내용 카드·마무리 카드·caption.txt는 만들지 않는다.
+2. 그 표지를 `src/content/blog/<슬러그>-hero.png`로 복사하고 frontmatter `heroImage`에 `./<슬러그>-hero.png`를 적는다. `public/cards/`에는 복사하지 않는다.
 3. `npm run build`. 실패하면 고치고, 고치지 못하면 푸시하지 않고 보고한다.
-4. 이번 세션이 만든 파일만 `git add` 한 뒤 `git commit -m "post: <제목> (<날짜>) + 카드뉴스"`, `git push origin main`. Vercel CLI로 직접 배포하지 않는다.
+4. 이번 세션이 만든 파일만 `git add` 한 뒤 `git commit -m "post: <제목> (<날짜>)"`, `git push origin main`. Vercel CLI로 직접 배포하지 않는다.
 
 ### 4. 배포 확인 (SNS 게시는 하지 않는다)
 
