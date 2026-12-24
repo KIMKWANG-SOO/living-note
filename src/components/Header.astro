@@ -79,5 +79,10 @@ import HeaderLink from './HeaderLink.astro';
 			white-space: nowrap;
 			flex-shrink: 0;
 		}
+		/* overflow-x: auto인 메뉴 줄이 바깥 포커스 테두리를 잘라내므로 이 폭에서는 링크 안쪽에 그린다
+		   (400% 확대 시에도 이 배치가 된다, WCAG 2.4.7). */
+		nav a:focus-visible {
+			outline-offset: -2px;
+		}
 	}
 </style>
